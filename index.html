@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achados do Gus 🔥</title>
+  <meta name="description" content="Os melhores achados do Mercado Livre selecionados pelo Gus. Eletrônicos, facilidades do dia a dia, presentes e muito mais!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFE600;
+      --blue: #2D3FE0;
+      --dark: #1a1a2e;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.10);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6fb;
+      color: var(--text);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--blue) 0%, #1a2db0 100%);
+      color: white;
+      text-align: center;
+      padding: 2.5rem 1rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: var(--yellow);
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+    header .logo {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    header .logo span { color: var(--yellow); }
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+    .ml-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-radius: 20px;
+      padding: 0.25rem 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      overflow-x: auto;
+      gap: 0;
+      padding: 0 0.5rem;
+      scrollbar-width: none;
+    }
+    nav ul::-webkit-scrollbar { display: none; }
+    nav ul li a {
+      display: block;
+      white-space: nowrap;
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 3.5rem;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-header .icon { font-size: 1.6rem; }
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+    .section-divider {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--blue), transparent);
+      margin-left: 0.5rem;
+    }
+
+    /* ── GRID ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: #f9f9f9;
+      padding: 1rem;
+    }
+    .card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #e8ecff, #f4f6fb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .card-body {
+      padding: 0.9rem 1rem 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--blue);
+    }
+    .card-price .cents {
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 20px;
+      background: #ffe600;
+      color: var(--dark);
+      width: fit-content;
+    }
+    .card-tag.free-ship { background: #dcfce7; color: #15803d; }
+    .card-tag.hot { background: #fee2e2; color: #b91c1c; }
+    .btn-buy {
+      display: block;
+      margin-top: auto;
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-buy:hover { background: #1a2db0; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border: 2px dashed #d1d5db;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+    .empty-state .big-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+    .empty-state p { font-size: 0.95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+    footer strong { color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      header .logo { font-size: 1.8rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .card-body { padding: 0.6rem 0.75rem 0.75rem; }
+      .card-title { font-size: 0.8rem; }
+      .card-price { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Achados do <span>Gus</span> 🔥</div>
+  <p>Os melhores produtos selecionados pra você</p>
+  <span class="ml-badge">💛 Afiliado Mercado Livre</span>
+</header>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#eletronicos" class="active">📱 Eletrônicos</a></li>
+    <li><a href="#dia-a-dia">🛒 Dia a Dia</a></li>
+    <li><a href="#presentes">🎁 Presentes</a></li>
+    <li><a href="#veiculos">🚗 Veículos</a></li>
+  </ul>
+</nav>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ELETRÔNICOS -->
+  <section class="section" id="eletronicos">
+    <div class="section-header">
+      <span class="icon">📱</span>
+      <h2>Eletrônicos</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="grid-eletronicos">
+      <div class="empty-state">
+        <div class="big-icon">📱</div>
+        <p>Em breve! Novos achados chegando por aqui.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIA A DIA -->
+  <section class="section" id="dia-a-dia">
+    <div class="section-header">
+      <span class="icon">🛒</span>
+      <h2>Para Facilitar o Seu Dia a Dia</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="grid-dia-a-dia">
+      <div class="empty-state">
+        <div class="big-icon">🛒</div>
+        <p>Em breve! Novos achados chegando por aqui.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESENTES -->
+  <section class="section" id="presentes">
+    <div class="section-header">
+      <span class="icon">🎁</span>
+      <h2>Presentes</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="grid-presentes">
+      <div class="empty-state">
+        <div class="big-icon">🎁</div>
+        <p>Em breve! Novos achados chegando por aqui.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEÍCULOS -->
+  <section class="section" id="veiculos">
+    <div class="section-header">
+      <span class="icon">🚗</span>
+      <h2>Veículos</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="products-grid" id="grid-veiculos">
+      <!-- EXEMPLO de card já preenchido (substitua com seus links reais) -->
+      <div class="empty-state">
+        <div class="big-icon">🚗</div>
+        <p>Em breve! Novos achados chegando por aqui.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Achados do Gus</strong><br/>
+  Este site contém links de afiliado do Mercado Livre.<br/>
+  Ao comprar pelos links, você me apoia sem pagar nada a mais. 💛
+</footer>
+
+<script>
+  // ────────────────────────────────────────────────
+  //  DADOS DOS PRODUTOS — edite aqui para adicionar
+  // ────────────────────────────────────────────────
+  const sections = {
+    "eletronicos": [
+      // Descomente e preencha para adicionar um produto:
+      // {
+      //   title: "Nome do produto aqui",
+      //   price: "R$ 149,90",
+      //   image: "https://url-da-imagem.jpg",  // ou deixe "" para ícone
+      //   icon: "📱",                           // usado se não houver imagem
+      //   tag: "Frete grátis",                  // "Frete grátis" | "Oferta" | ""
+      //   link: "https://mercadolivre.com/..."
+      // },
+    ],
+    "dia-a-dia": [],
+    "presentes": [],
+    "veiculos": [
+      // Exemplo já formatado para Veículos:
+      // {
+      //   title: "Suporte Celular Veicular Magnético",
+      //   price: "R$ 39,90",
+      //   image: "",
+      //   icon: "🧲",
+      //   tag: "Frete grátis",
+      //   link: "SEU_LINK_AFILIADO_AQUI"
+      // },
+    ]
+  };
+
+  // ─── Renderiza os cards automaticamente ───
+  function createCard(p) {
+    const tagClass = p.tag === "Frete grátis" ? "free-ship"
+                   : p.tag === "Oferta" ? "hot"
+                   : "";
+    const imgHTML = p.image
+      ? `<img class="card-img" src="${p.image}" alt="${p.title}" loading="lazy" />`
+      : `<div class="card-img-placeholder">${p.icon || '📦'}</div>`;
+
+    return `
+      <div class="card">
+        ${imgHTML}
+        <div class="card-body">
+          <p class="card-title">${p.title}</p>
+          ${p.tag ? `<span class="card-tag ${tagClass}">${p.tag}</span>` : ''}
+          <p class="card-price">${p.price}</p>
+          <a class="btn-buy" href="${p.link}" target="_blank" rel="noopener noreferrer">
+            Ver no Mercado Livre →
+          </a>
+        </div>
+      </div>`;
+  }
+
+  Object.entries(sections).forEach(([id, products]) => {
+    if (products.length === 0) return;
+    const grid = document.getElementById("grid-" + id);
+    if (!grid) return;
+    grid.innerHTML = products.map(createCard).join('');
+  });
+
+  // ─── Nav highlight no scroll ───
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('section.section').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
